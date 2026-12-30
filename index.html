@@ -32,5 +32,28 @@ em{font-style:normal;color:#ffd697}small{display:block;color:#eabdd4;font-size:1
 .end{text-align:center}.end .scene{height:42vh}.end .page{margin-top:-20px}
 .book{padding:30px 6%;text-align:center}.book .option{padding:13px}
 input{width:100%;padding:10px;font-size:16px}
-</style>
-<main></main><script src="story.js"></script><script src="game.js"></script></html>
+
+.scene,.end .scene{height:auto;aspect-ratio:1.5;background-repeat:no-repeat}
+.royal .scene{aspect-ratio:auto;height:45vh}
+.page{margin-top:-8px}
+.bar{padding-top:max(12px,env(safe-area-inset-top))}
+#sound{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#201337bc;color:#fff0cb;font-size:14px;border:1px solid #e4c89777;border-radius:24px;padding:5px 14px}
+.home{padding-top:max(10vh,72px)}
+.strip{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#e5b8cf;margin-top:6px}
+.strip button{padding:6px 0 6px 12px;color:#ffde9a}
+h2{margin-top:6px}
+#puzzle{background:#362748;text-align:center;border:1px solid #ac7c83;border-radius:16px;padding:14px;color:#ffe3a4}
+#puzzle small{margin:5px auto 12px}
+#puzzle>button{font-size:14px;padding:10px;color:#e8bfd8}
+.track{height:18px;border-radius:10px;background:linear-gradient(90deg,#786489 35%,#ffce68 35% 65%,#786489 65%);position:relative;margin:20px}
+.track i{height:30px;background:white;width:4px;position:absolute;top:-6px;box-shadow:0 0 6px white}
+#pad .chip{padding:10px 25px;font-size:17px}
+.keys{display:flex;justify-content:center;gap:6px;margin:12px 0}
+.keys button{border-radius:12px;background:#614770;border:1px solid #b591a9;width:18%;height:66px;font-size:21px}
+.keys button.lit{background:#ffdc82;color:#662442;box-shadow:0 0 15px #ffa55290}
+.look,.picture{width:100%;aspect-ratio:1.5;border-radius:15px;margin:6px 0;position:relative;background-color:#392844}
+.look b{position:absolute;bottom:12px;left:14px;border-radius:18px;background:#211933db;padding:4px 14px}
+.look:disabled{aspect-ratio:auto;height:64px}
+button{touch-action:manipulation}
+.badge{display:inline-block;vertical-align:middle;width:46px;height:31px;border:1px solid #dfb97d;border-radius:12px;margin-right:7px}</style>
+<main></main><script src="story.js?v=3"></script><script src="chapters.js?v=3"></script><script src="game.js?v=3"></script></html>
