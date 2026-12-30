@@ -1,26 +1,22 @@
-const atlas='wake river crypt duel rest1 plague town mill shade letter king street bell rest2 trial witness escape dark truth core council throne library tavern box garden ball forge docks ship sea light market cat cart camp eclipse maze dragon fire ward stars harp prison gate ordinary republic hero keeper home sacrifice red black white'.split(' ')
-const checks={炉火纯青:['炉火纯青'],听潮:['听潮'],潮刃:['潮刃'],棱镜:['棱镜'],学舌鸟:['学舌鸟'],铜币:['铜币'],旋律复原:['旋律复原'],剪影花:['剪影花'],金钥匙:['金钥匙'],归乡曲:['归乡曲'],春约:['春约'],解锁者:['解锁者'],龙友:['龙友'],找回水手:['水手','饭盒与水手'],持有原册:['原册'],心铃:['心铃'],持有解药:['解药','双救'],琴师:['琴师']}
-const outfits=['绯红斗篷','翠羽旅装','苍蓝礼甲','琥珀工装','紫藤星袍']
-function tile(id){
-let n=atlas.indexOf(id),i=n%3,j=Math.floor(n%9/3)
-return 'background-image:url(art'+Math.floor(n/9)+'.jpg);background-size:312% 312%;background-position:'+[1.1,50,98.9][i]+'% '+[1.1,50,98.9][j]+'%'
-}
-function chapter(id){return Math.floor(atlas.indexOf(id)/9)}
+const outfits=['琥珀工装','绯红斗篷','翠羽旅装','紫藤星袍','苍蓝礼甲']
+const portraits=[32,6,9,41,18]
+function tile(id){return 'background-image:url(img/'+id+'.webp);background-size:cover;background-position:center'}
+function chapter(id){return story[id]?.rank??0}
 function wear(i){current().wear=i;save();play()}
-function badge(s){let i=s.wear??chapter(s.id);return '<span class="badge" style="'+tile(atlas[[0,9,26,27,41][i]])+'"></span>'+outfits[i]+' · 衣橱'}
+function badge(s){let i=s.wear??chapter(s.id);return '<span class="badge" style="'+tile(portraits[i])+'"></span>'+outfits[i]+' · 衣橱'}
 function closet(){
 let unlocked=new Set(data.history.map(x=>chapter(x.id)))
-draw('<div class="book"><h2>铁头的衣橱</h2><p>每到新的旅程，铁头会自动换装。<br>点开服装可更换头像，场景保留剧情造型。</p>'+[0,3,1,2,4].map(i=>'<button class="look" '+(unlocked.has(i)?'onclick="portrait('+i+')"':'disabled')+' style="'+(unlocked.has(i)?tile(atlas[[0,9,26,27,41][i]]):'')+'"><b>'+outfits[i]+(unlocked.has(i)?'':' · 未解锁')+'</b></button>').join('')+button('回到故事','play()','main')+'</div>')
+draw('<div class="book"><h2>铁头的衣橱</h2><p>每到新的旅程，铁头会自动换装。<br>点开服装可更换头像，场景保留剧情造型。</p>'+[0,1,2,3,4].map(i=>'<button class="look" '+(unlocked.has(i)?'onclick="portrait('+i+')"':'disabled')+' style="'+(unlocked.has(i)?tile(portraits[i]):'')+'"><b>'+outfits[i]+(unlocked.has(i)?'':' · 未解锁')+'</b></button>').join('')+button('回到故事','play()','main')+'</div>')
 }
-function portrait(i){let key=atlas[[0,9,26,27,41][i]];draw('<div class="book"><h2>'+outfits[i]+'</h2><div class="picture" style="'+tile(key)+'"></div><p>'+button('佩戴头像','wear('+i+')','main')+button('随剧情换装','wear(null)')+button('返回衣橱','closet()')+'</p></div>')}
-const tasks={forge:'炉火纯青',box:'旋律复原',prison:'解锁者',harp:'琴师'}
+function portrait(i){let key=portraits[i];draw('<div class="book"><h2>'+outfits[i]+'</h2><div class="picture" style="'+tile(key)+'"></div><p>'+button('佩戴头像','wear('+i+')','main')+button('随剧情换装','wear(null)')+button('返回衣橱','closet()')+'</p></div>')}
+const tasks={forge:'炉火纯青',box:'旋律复原',prison:'解锁者',festival:'琴师'}
 let timer,pattern=[],step,turns,lamps,busy
 function puzzle(){
 clearInterval(timer)
 let s=current(),id=s.id
 let panel=document.querySelector('#puzzle')
 if(!panel)return
-if(s.result){panel.innerHTML=s.result==='pass'?'✦ '+tasks[id]+' · '+(id==='forge'?'勇气':id==='harp'?'民心':'智谋')+' +1':'已跳过挑战';return}
+if(s.result){panel.innerHTML=s.result==='pass'?'✦ '+tasks[id]+' · '+(id==='festival'?'民心':'经营')+' +1':'已跳过挑战';return}
 let forge=id==='forge',lock=id==='prison'
 let title=forge?'铁匠试炼':lock?'日轮锁':'回声试炼'
 let tip=forge?'指针进入金色区域时落锤，命中三次。':lock?'点一枚锁会同时翻转左右相邻的锁，点亮全部五枚。':'先听一遍，再按相同顺序弹奏。'
@@ -51,9 +47,9 @@ timer=setInterval(()=>{if(j===pattern.length){clearInterval(timer);busy=false;sa
 function note(i){if(busy)return;ring(i);if(step<0){say('请先播放旋律');return}if(i!==pattern[step]){step=0;say('音符不同，从头弹或重听');return}
 step++;say(step+' / '+pattern.length);if(step===pattern.length)resolveTask(true)}
 function resolveTask(pass){let s=current();if(s.result)return;s.result=pass?'pass':'skip'
-if(pass){s.flags.push(tasks[s.id]);let k=s.id==='forge'?'勇':s.id==='harp'?'民':'谋';s[k]++;s.delta=k+'1';reward()}save();let top=scrollY;play();window.scrollTo(0,top)}
+if(pass){s.flags.push(tasks[s.id]);let k=s.id==='festival'?'民':'技';s[k]++;s.bonus=k+'1';reward()}save();let top=scrollY;play();window.scrollTo(0,top)}
 let ctx,muted=false
-const music=new Audio('theme.mp3'),fx=new Audio('chime.mp3')
+const music=new Audio(),fx=new Audio();music.preload=fx.preload='none';music.src='melody.mp3';fx.src='chime.mp3'
 music.loop=true;music.volume=.3;fx.volume=.45
 try{muted=localStorage.queenMuted==='true'}catch{}
 function tone(f){
